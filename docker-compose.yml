@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      QDRANT_URL: http://qdrant:6333
+      DATABASE_PATH: /data/app.db
+    volumes: ["data:/data"]
+    depends_on: [qdrant]
+    restart: on-failure
+  qdrant:
+    image: qdrant/qdrant:v1.16.0
+    volumes: ["vectors:/qdrant/storage"]
+volumes:
+  data:
+  vectors:

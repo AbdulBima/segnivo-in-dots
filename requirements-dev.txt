@@ -1,0 +1,4 @@
+-r requirements.txt
+httpx>=0.29,<1
+pytest>=9,<10
+ruff

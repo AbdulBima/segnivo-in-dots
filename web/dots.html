@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Segnivo in dots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17181c;--soft:#5d5f66;--red:#f0562f;--quiet:#c8c7c1;--line:#dddcd7}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:#fff;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#app{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(330px,37fr) 63fr;column-gap:32px;padding:26px 44px 34px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#app>:not(canvas){position:relative}
+header{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+header small,.note{font-size:13px;color:var(--soft)}
+#say{align-self:center;padding:24px 0}
+h1{font-size:clamp(30px,3.5vw,56px);font-weight:600;line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+h1.ans{font-size:clamp(20px,1.75vw,27px);line-height:1.4;letter-spacing:-.018em;font-weight:500;text-wrap:pretty;white-space:pre-line}
+h1 em{font-style:normal;color:var(--red)}h1 i{font-style:normal;color:#8b8a84}
+#asked{color:var(--soft);margin-bottom:12px}
+#sub{margin-top:18px;max-width:42ch;color:var(--soft)}
+#acts{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:24px}
+#acts:empty{display:none}
+#acts button{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:12px 20px;min-height:46px;font-weight:600;font-size:15px;text-align:left;line-height:1.3}
+#acts button:hover{background:#34363d}#acts button:disabled{background:#eeede9;color:var(--soft);cursor:default}
+#acts button.plain{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+#stage{grid-column:2;min-height:0}
+form{align-self:end;display:flex;align-items:center;border-bottom:2px solid var(--ink)}
+form:focus-within{border-color:var(--red)}
+input{flex:1;min-width:0;border:0;background:none;font-size:18px;font-weight:500;padding:14px 0;outline:0!important}input::placeholder{color:#6d6f75;opacity:1}
+form button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--red);display:grid;place-items:center}form button:disabled{background:var(--quiet)}
+nav{align-self:end;display:flex;justify-content:center;gap:4px 8px;flex-wrap:wrap}
+nav button{background:none;border:0;padding:12px 14px;font-weight:500;color:var(--soft);position:relative}
+nav button:hover{color:var(--ink)}nav button[aria-pressed=true]{color:var(--ink);font-weight:600}
+nav button[aria-pressed=true]:after{content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--red)}
+#marks{position:absolute!important;inset:0;pointer-events:none}
+.lb{position:absolute;transform:translate(-50%,0);text-align:center;font-size:13px;line-height:1.35;color:var(--soft);white-space:nowrap;animation:in .5s .75s both}
+.lb b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.env{position:absolute;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1);animation:in .5s .75s both}.env svg{display:block}
+@keyframes in{from{opacity:0}}
+#tip{position:absolute!important;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:9px 13px;font-size:13px;line-height:1.4;transform:translate(-50%,-100%);white-space:nowrap}#tip b{display:block;font-weight:600}
+@media(max-width:860px){#app{grid-template:auto auto minmax(300px,1fr) auto auto/minmax(0,1fr);padding:16px 20px 20px}header{grid-column:1;flex-wrap:wrap;gap:2px 20px}header small{font-size:12px}#stage{grid-column:1}#say{padding:22px 0 14px}#sub{margin-top:10px}#acts{margin-top:14px}
+ nav{gap:0;flex-wrap:nowrap;justify-content:space-between;margin:10px -4px 6px}nav button{padding:12px 3px;font-size:12.5px}.lb{font-size:12px}.lb b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.lb,.env{animation:none;transition:none}}
+#test{background:none;border:0;padding:8px 0;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:4px;margin-left:22px}
+#writer{display:grid;gap:16px;margin-top:22px;align-self:stretch}#writer label,#writer legend{font-size:13px;color:var(--soft);display:block}
+#app #writer{border:0}#writer textarea,#writer select,#writer input{width:100%;font:500 17px/1.4 Montserrat,system-ui,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1.5px solid #a9a8a2;border-radius:0;padding:8px 0;resize:none}
+#writer select{padding:9px 0;margin-left:-4px;width:calc(100% + 4px);text-overflow:ellipsis}#writer :is(textarea,select,input):focus{border-color:var(--red);outline:0}
+#writer fieldset{border:0;padding:0;display:flex;gap:18px}#writer legend{float:left;padding:10px 0;margin-right:2px}#tones button{background:none;border:0;padding:9px 0;font-weight:500;color:var(--soft)}#tones button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--red)}
+#lint{font-size:13px;color:var(--soft);margin-top:7px;min-height:20px}
+#letter{position:absolute!important;background:#fff;border:1px solid var(--line);border-radius:10px 10px 0 0;box-shadow:0 18px 50px #17181c1f;overflow:hidden;transform-origin:50% 0;animation:rise 1s .55s cubic-bezier(.2,.8,.2,1) both}
+#letter svg{display:block;width:100%;height:92px}#letter>div{padding:18px 24px 96px}#letter small{color:var(--soft);font-size:12.5px;display:block}#letter h2{font-size:21px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:12px 0 8px}#letter p{font-size:14px;margin:0 0 8px}#letter b{display:inline-block;background:#0f179b;color:#fff;font-weight:600;font-size:13px;padding:9px 15px;border-radius:5px;margin-top:6px}
+@media(min-width:861px){.writing #say{padding:8px 0}.writing #acts{flex-direction:row;align-items:center;gap:20px;margin-top:16px}.writing #sub{margin-top:10px}.writing #writer{gap:12px;margin-top:16px}}
+@keyframes rise{from{translate:0 260px;opacity:0}30%{opacity:1}}
+@media(max-width:860px){.writing #stage{min-height:480px}#test{margin-left:0;padding:4px 0}#writer{margin-top:16px;gap:12px}}
+@media(prefers-reduced-motion:reduce){#letter{animation:none}}
+</style></head><body><main id="app">
+<section id="letter" aria-label="Email preview" hidden></section>
+<canvas id="cv" role="img"></canvas>
+<header><span class="logo"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="22" rx="4" fill="#f0562f"/><path d="M4 5l11 8 11-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Segnivo</span><small>Unofficial concept by Abdul Bima. Sample data.<button id="test">How it’s tested</button></small></header>
+<section id="say" aria-live="polite"><p id="asked" hidden></p><h1 id="h"></h1><p id="sub"></p><div id="writer" hidden><div><label for="to">To</label><select id="to"></select></div><div><label for="brief">About</label><textarea id="brief" rows="2" maxlength="300"></textarea></div><fieldset id="tones"><legend>Tone</legend><button type="button">Warm</button><button type="button">Direct</button><button type="button">Playful</button></fieldset><div id="subw" hidden><label for="subj">Subject line</label><input id="subj" maxlength="120"><p id="lint"></p></div></div><div id="acts"></div></section>
+<div id="stage"></div>
+<form id="f"><input id="q" aria-label="Ask about your emails" placeholder="Ask, and the dots will answer" autocomplete="off" maxlength="300"><button id="go" aria-label="Ask"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#17181c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button></form>
+<nav id="nav" aria-label="Ways to arrange the dots"></nav>
+<div id="marks"></div><div id="tip" hidden></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=x=>Math.round(x).toLocaleString('en-GB'),pc=x=>(x*100).toFixed(1)+'%',naira=k=>k>=1000?'₦'+(k/1000).toFixed(1)+'m':'₦'+n(k)+'k';
+const hot=window.claude?.hot?.data||{},DATA=/*DATA*/{},api=document.querySelector('meta[name=api]')?.content;
+const call=async(path,method='GET',body)=>{const r=await fetch(api+path,{method,headers:body?{'content-type':'application/json'}:{},body:body&&JSON.stringify(body)});if(!r.ok)throw Error((await r.json().catch(()=>({}))).detail||r.status);return r.status==204?null:r.json()};
+const push=(...a)=>api?call(...a).catch(e=>console.warn('Not saved',e.message)):null;
+/*CORE*/
+/* ---------- the dots ---------- */
+const N=people.length,INK='#17181c',RED='#f0562f',QUIET='#bbb9b1',COL=[INK,RED,QUIET],GA=Math.PI*(3-Math.sqrt(5));
+const X=new Float32Array(N),Y=new Float32Array(N),R=new Float32Array(N),X0=new Float32Array(N),Y0=new Float32Array(N),R0=new Float32Array(N),X1=new Float32Array(N),Y1=new Float32Array(N),R1=new Float32Array(N),W8=new Float32Array(N),C=new Uint8Array(N),C1=new Uint8Array(N);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('cv'),g2=cv.getContext('2d');let box=null,mk={rule:null,brief:'New hand-dyed indigo shirts, 15% off until Sunday',tone:'Warm',draft:null,by:''},W=0,H=0,S,scene='everyone',rule=null,t0=0,raf=0,hov=-1,first=true;
+const mood=p=>p.open<=7?1:p.open<=60?0:2,fat=p=>(p.open<=7?.05:0)+[.35,.4,.45,.5][Math.min(3,p.orders)];
+const set=(i,x,y,r,c)=>{X1[i]=x;Y1[i]=y;R1[i]=r;C1[i]=c};
+function disc(ids,cx,cy,c,r,col,skip=0){ids.forEach((id,k)=>{const q=c*Math.sqrt(k+.5)+skip,a=k*GA;set(id,cx+q*Math.cos(a),cy+q*Math.sin(a),r(id)*c,col(id))})}
+const idx=people.map((_,i)=>i),label=(x,y,b,s)=>`<div class="lb" style="left:${x}px;top:${y}px"><b>${esc(b)}</b>${esc(s)}</div>`;
+const hourly=Array.from({length:24},(_,h)=>days.reduce((a,d)=>a+d.v[h],0)/7);
+const share=(ws,t)=>{const z=ws.reduce((a,b)=>a+b,0),o=ws.map(w=>Math.floor(w/z*t));for(let k=0,l=t-o.reduce((a,b)=>a+b,0);k<l;k++)o[ws.indexOf(Math.max(...ws))]++;return o};
+const gains=()=>sched.map(c=>{const b=best(c);return{c,b,g:b.e-est(c,c.day,c.hour)}}).sort((a,b)=>b.g-a.g);
+const SV=(()=>{const w=k=>Array.from({length:30},(_,i)=>(day(i-30).getDay()%6?1:.62)*(1+.13*Math.sin(i*k)+.007*i)),fit=(a,t)=>{const z=a.reduce((x,y)=>x+y);return a.map(x=>x/z*t)},c=Array(30).fill(0);inR(0,30).forEach(x=>c[30-x.ago]=x.del/.986);const A=fit(w(1.3),SENT[0][1]),B=fit(w(2.1),SENT[1][1]);return A.map((a,i)=>[a,B[i],c[i]])})();
+const SCENES={
+everyone:{name:'Everyone',say(){const a=people.filter(p=>p.open<=7).length,q=people.filter(p=>p.open>60).length;return[`${n(N)} people. <em>${n(a)} opened</em> this week, <i>${n(q)} went quiet.</i>`,'One dot is one person. The most recent readers sit in the middle, and bigger dots have ordered more.']},
+ acts(){const r={minOrders:2,notOpenedFor:60};return[[`Show ${n(size(r))} quiet repeat customers`,()=>group(r)],['Ask the AI to review my account',()=>ask('Review my account. What should I do first?'),1]]},
+ lay(){const c=Math.min(S.w,S.h)/2/Math.sqrt(N+4);disc(idx,S.x+S.w/2,S.y+S.h/2,c,i=>fat(people[i]),i=>mood(people[i]));return''}},
+places:{name:'Places',say(){const k=people.filter(p=>p.city=='Lagos').length;return[`${n(k)} of your readers live in Lagos.`,'Same people, gathered by city. Red opened this week, grey has been quiet for more than 60 days.']},
+ lay(){const G=cities.map(c=>idx.filter(i=>people[i].city==c)),q=G.map(a=>Math.sqrt(a.length/N)),gp=.2,A=[0,-1.05,1.02,Math.PI,0],P=G.map((_,j)=>j?[(q[0]+q[j]+gp)*Math.cos(A[j]),(q[0]+q[j]+gp)*Math.sin(A[j])]:[0,0]);
+  const l=Math.min(...P.map((p,j)=>p[0]-q[j])),r=Math.max(...P.map((p,j)=>p[0]+q[j])),t=Math.min(...P.map((p,j)=>p[1]-q[j])),b=Math.max(...P.map((p,j)=>p[1]+q[j])),k=Math.min(S.w/(r-l),(S.h-46)/(b-t)),ox=S.x+S.w/2-(l+r)/2*k,oy=S.y+(S.h-46)/2-(t+b)/2*k;
+  return G.map((a,j)=>{const x=ox+P[j][0]*k,y=oy+P[j][1]*k;disc(a,x,y,k/Math.sqrt(N),i=>fat(people[i]),i=>mood(people[i]));return label(x,y+q[j]*k+5,cities[j],n(a.length))}).join('')}},
+orders:{name:'Orders',say(){const z=people.filter(p=>!p.orders).length,t=people.filter(p=>p.orders>1).length;return[`${n(z)} have never ordered. ${n(t)} came back for more.`,'Each column is a number of orders. Red opened this week, so red dots on the left are the warmest first sales.']},
+ acts(){const r={maxOrders:0,openedWithin:7};return[[`Show ${n(size(r))} readers yet to order`,()=>group(r)]]},
+ lay(){const G=[0,1,2,3,4].map(k=>idx.filter(i=>Math.min(4,people[i].orders)==k)),cw=S.w/5*.84,h=S.h-54,mx=Math.max(...G.map(a=>a.length)),s=Math.sqrt(h*cw/mx)*.985,m=Math.floor(cw/s);
+  return G.map((a,k)=>{const x=S.x+S.w/5*(k+.5)-(m-1)*s/2,y=S.y+h;a.forEach((id,j)=>set(id,x+j%m*s,y-Math.floor(j/m)*s-s,s*.42,mood(people[id])));return label(S.x+S.w/5*(k+.5),y+6,['Never','Once','Twice','3 times','4 or more'][k],n(a.length))}).join('')}},
+campaigns:{name:'Campaigns',say(){const a=inR(0,30),w=[...a].sort((x,y)=>x.op/x.del-y.op/y.del)[0],t=[...a].sort((x,y)=>y.rev-x.rev)[0];return[`${w.name} got the fewest opens, ${pc(w.op/w.del)}.`,`Each circle is one campaign from the last 30 days, with 100% of its emails. Red clicked, black opened, grey didn’t open. ${t.name} earned the most, ${naira(t.rev)}.`]},
+ lay(){const a=inR(0,30),m=N/4,lh=50,cw=S.w/2,ch=S.h/2,rad=Math.min(cw*.44,(ch-lh)/2),c=rad/Math.sqrt(m);return a.map((x,j)=>{const cx=S.x+cw*(j%2+.5),cy=S.y+ch*Math.floor(j/2)+rad,k1=Math.round(x.cl/x.del*m),k2=Math.round(x.op/x.del*m);
+  for(let k=0;k<m;k++){const q=c*Math.sqrt(k+.5),z=k*GA;set(k*4+j,cx+q*Math.cos(z),cy+q*Math.sin(z),c*(k<k1?.54:k<k2?.47:.36),k<k1?1:k<k2?0:2)}return label(cx,cy+rad+5,x.name,`${pc(x.op/x.del)} opened, ${naira(x.rev)}`)}).join('')}},
+hours:{name:'Hours',say(){const m=gains()[0];return m.g>5?[`${esc(m.c.name)} could reach <em>${n(m.g)} more people.</em>`,`Longer rays are busier hours for opening email. It is booked for ${at(m.c.day,m.c.hour)}, and ${at(m.b.d,m.b.h)} is usually better. This is an estimate from the sample opening pattern.`]:['Every booked email sits at its best hour.','Longer rays are busier hours for opening email. The envelopes are your next three campaigns.']},
+ acts(){const m=gains()[0];return m.g>5?[[`Move it to ${at(m.b.d,m.b.h)}`,()=>shift(m.c,m.b.d,m.b.h)]]:[]},
+ lay(){const ph=W<=860,rad=300,K=share(hourly,N),m=gains()[0],bh=m.g>5?m.b.h:-1,A=h=>(h/24)*2*Math.PI+Math.PI/2;let r0=rad*.27,s=rad/14,P,cx=0,cy=0;
+  for(;;s*=.97){P=[];let top=0;for(let h=0;h<24;h++){let l=K[h];for(let r=r0;l>0;r+=s){const span=2*Math.PI/24*.86,q=Math.max(1,Math.floor(r*span/s)),u=Math.min(q,l);for(let k=0;k<u;k++){const a=A(h)+(k-(q-1)/2)*s/r;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a),h])}l-=u;top=Math.max(top,r)}}if(top<=rad)break}
+  // Rays differ in length, so centre and scale the finished shape rather than the clock face.
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mm=a=>[a.reduce((x,y)=>Math.min(x,y)),a.reduce((x,y)=>Math.max(x,y))],[xa,xb]=mm(xs),[ya,yb]=mm(ys),z=Math.min((S.w-(ph?50:250))/(xb-xa),(S.h-(ph?110:50))/(yb-ya));
+  cx=S.x+S.w/2-(xa+xb)/2*z-(ph?0:30);cy=S.y+S.h/2-(ya+yb)/2*z;P=P.map(p=>[cx+p[0]*z,cy+p[1]*z,p[2]]);s*=z;r0*=z;
+  P.forEach((p,i)=>set(i,p[0],p[1],s*(p[2]==bh?.46:.4),p[2]==bh?1:0));
+  let o=[0,6,12,18].map(h=>`<div class="lb" style="left:${cx+r0*.66*Math.cos(A(h))}px;top:${cy+r0*.66*Math.sin(A(h))-9}px">${ph?h:hh(h)}</div>`).join('');
+  sched.forEach(c=>{const mine=P.filter(p=>p[2]==c.hour).reduce((z,p)=>Math.max(z,Math.hypot(p[0]-cx,p[1]-cy)),0),q=mine+20,a=A(c.hour)+sched.filter(x=>x!==c&&x.hour==c.hour&&x.id<c.id).length*(ph?.42:.16);let x=cx+q*Math.cos(a),y=cy+q*Math.sin(a),l=x<cx;if(ph)x=l?Math.max(108,x):Math.min(W-122,x);
+   o+=`<div class="env" data-id="${c.id}" style="left:${x}px;top:${y}px"><svg width="30" height="22" viewBox="0 0 30 22"><rect x="1" y="1" width="28" height="20" rx="4" fill="${c==m.c&&m.g>5?RED:INK}" stroke="#fff" stroke-width="2"/><path d="M6 6l9 7 9-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="position:absolute;top:50%;transform:translateY(-50%);${l?'right:38px;text-align:right':'left:38px'};${ph?(y<cy?'top:auto;bottom:24px':'top:24px')+';transform:none;'+(l?'right:0;':'left:0;'):''}white-space:nowrap;font-size:13px;line-height:1.3;color:var(--soft);background:#ffffffd9;border-radius:6px;padding:1px 4px"><b style="display:block;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:${ph?131:150}px">${esc(c.name)}</b>${at(c.day,c.hour)}</div></div>`});return o}},
+sent:{name:'Sent',say(){const z=SENT.reduce((a,x)=>a+x[1],0);return[`${n(z)} emails in 30 days, <em>${n(SENT[2][1])} from campaigns.</em>`,`Each dot stands for about ${n(z/N)} emails. Black went through the API (${n(SENT[0][1])}), grey through SMTP (${n(SENT[1][1])}).`]},
+ acts:()=>[['Show what failed and why',()=>ask('Which messages failed and why?')]],
+ lay(){const K=share(SV.flat(),N),mx=Math.max(...SV.map((_,i)=>K[i*3]+K[i*3+1]+K[i*3+2])),cw=S.w/30*.82,h=S.h-34;let m=1,s=cw;for(let q=1;q<20;q++){const z=Math.min(cw/q,h/Math.ceil(mx/q));if(q==1||z>s){s=z;m=q}}let i=0,o='';
+  SV.forEach((_,d)=>{const x=S.x+S.w/30*(d+.5)-(m-1)*s/2;let j=0;[0,2,1].forEach((c,r)=>{for(let k=0;k<K[d*3+r];k++,j++)set(i++,x+j%m*s,S.y+h-s-Math.floor(j/m)*s,s*(c==1?.45:.41),c)});if(d%7==1)o+=`<div class="lb" style="left:${Math.min(W-38,S.x+S.w/30*(d+.5))}px;top:${S.y+h+6}px">${dm(day(d-30))}</div>`});return o}},
+write:{name:'Write',say(){const k=mk.rule?size(mk.rule):N;return[`An email to <em>${mk.rule?n(k)+' people':'everyone'}.</em>`,`The envelope is made of the ${n(k)} people it goes to.`]},
+ acts:()=>mk.draft?[[`Book it for ${at(...slot())}`,book],['Write it again',write,1]]:[['Write it',write]],
+ lay(){const f=mk.rule?hit(mk.rule):()=>true,a=idx.filter(i=>f(people[i])),z=idx.filter(i=>!f(people[i])),bw=Math.min(S.w*.94,620),bh=Math.min(S.h*.36,bw*.46),x0=S.x+(S.w-bw)/2,y0=S.y+S.h-bh;
+  box=[x0,y0,bw,bh];
+  const fill=(ids,x,y,w,h,put)=>{const s=Math.sqrt(w*h/ids.length),m=Math.max(1,Math.round(h/s));let i=0;for(let j=0;j<m;j++){const e=Math.floor((j+1)*ids.length/m),c=e-i;for(let k=0;i<e;i++,k++)put(ids[i],x+(k+.5)*w/c,y+(j+.5)*h/m,s)}};
+  if(a.length)fill(a,x0,y0,bw,bh,(id,x,y,s)=>{const v=y0+(1-Math.abs(x-x0-bw/2)/(bw/2))*bh*.58;set(id,x,y,Math.min(4.6,s*.38),Math.abs(y-v)<Math.max(s*.75,5)?1:0)});
+  z.forEach((id,k)=>set(id,S.x+S.w*(k*.618%1),S.y+S.h*(k*.357%1),0,2)); // everyone else leaves the picture
+  return''}},
+tested:{say(){const s=DATA.evals.scores,ok=s.reduce((a,x)=>a+x.right,0),t=s.reduce((a,x)=>a+x.total,0);return[`${n(ok)} of ${n(t)} checks passed. <em>${n(t-ok)} missed.</em>`,'One dot is one check, and red dots are misses. These scores are for the built-in rules. Live Claude answers have not been scored yet.']},
+ lay(){const T=DATA.evals.scores,rh=S.h/T.length,mx=Math.max(...T.map(x=>x.total)),s=Math.min(S.w/mx,16);let i=0,o='';T.forEach((x,j)=>{const y=S.y+rh*j;for(let k=0;k<x.total;k++)set(i++,S.x+s*(k+.5),y+rh*.5+12,s*.38,k<x.right?0:1);o+=`<div class="lb" style="transform:none;text-align:left;left:${S.x}px;top:${y+rh*.5-20}px"><b style="font-size:14px">${esc(x.name)} <span style="font-weight:400;color:var(--soft)">${x.right} of ${x.total}</span></b></div>`});for(;i<N;i++)set(i,S.x+S.w*((i*.618)%1),S.y+S.h*((i*.357)%1),0,2);return o}},
+group:{say(){const k=size(rule);return[`<em>${n(k)} people</em> match.`,`${words(rule).join(', ')}. That is ${pc(k/N)} of your list, now in the middle.`]},
+ lay(){const f=hit(rule),a=idx.filter(i=>f(people[i])),z=idx.filter(i=>!f(people[i])),rad=Math.min(S.w,S.h)/2,cx=S.x+S.w/2,cy=S.y+S.h/2,big=a.length<1500?1.7:1.15,gap=rad*.06;
+  // The rest fill the ring from r1 to rad, so solve for the spacing that makes both parts fit.
+  let c=rad/Math.sqrt(N);for(let k=0;k<30;k++){const r1=c*big*Math.sqrt(a.length)+gap;c=Math.sqrt(Math.max(1,rad*rad-r1*r1)/z.length)*.5+c*.5}const r1=a.length?c*big*Math.sqrt(a.length)+gap:0;
+  disc(a,cx,cy,c*big,()=>.48,()=>1);z.forEach((id,k)=>{const q=Math.sqrt(r1*r1+c*c*(k+.5)),t=k*GA;set(id,cx+q*Math.cos(t),cy+q*Math.sin(t),c*.34,2)});return''}}};
+const PEOPLE=['everyone','places','orders','group','write'];
+function measure(){const a=$('app').getBoundingClientRect(),s=$('stage').getBoundingClientRect(),q=Math.min(2,devicePixelRatio||1);W=a.width;H=a.height;S={x:s.left-a.left,y:s.top-a.top+8,w:s.width,h:s.height-16};if(cv.width!=Math.round(W*q)||cv.height!=Math.round(H*q)){cv.width=W*q;cv.height=H*q}g2.setTransform(q,0,0,q,0,0)}
+function arrange(jump){measure();if(S.w<50||S.h<50)return;box=null;$('marks').innerHTML=SCENES[scene].lay();place();$('tip').hidden=true;hov=-1;
+ if(first){first=false;let z=3;const r=()=>(z=z*16807%2147483647)/2147483647;for(let i=0;i<N;i++){X[i]=r()*W;Y[i]=r()*H;R[i]=R1[i]*.6;C[i]=2}}
+ X0.set(X);Y0.set(Y);R0.set(R);const cx=S.x+S.w/2,cy=S.y+S.h/2;for(let i=0;i<N;i++)W8[i]=Math.min(1,Math.hypot(X1[i]-cx,Y1[i]-cy)/Math.max(S.w,S.h)*1.6);
+ cancelAnimationFrame(raf);if(jump||still){X.set(X1);Y.set(Y1);R.set(R1);C.set(C1);return draw()}t0=performance.now();raf=requestAnimationFrame(tick)}
+function tick(t){const e=(t-t0)/1000;let on=false;for(let i=0;i<N;i++){let k=(e-W8[i]*.45)/1.05;if(k<1)on=true;k=k<0?0:k>1?1:k;const z=k<.5?4*k*k*k:1-(-2*k+2)**3/2,dx=X1[i]-X0[i],dy=Y1[i]-Y0[i],b=Math.sin(Math.PI*z)*.16;X[i]=X0[i]+dx*z-dy*b;Y[i]=Y0[i]+dy*z+dx*b;R[i]=R0[i]+(R1[i]-R0[i])*z;if(z>.5)C[i]=C1[i]}draw();if(on)raf=requestAnimationFrame(tick);else raf=0}
+function draw(){g2.clearRect(0,0,W,H);if(box){g2.fillStyle='#fff';g2.fillRect(box[0]-3,box[1]-3,box[2]+6,H-box[1]+3)}for(const c of[2,0,1]){g2.fillStyle=COL[c];g2.beginPath();for(let i=0;i<N;i++)if(C[i]==c){g2.moveTo(X[i]+R[i],Y[i]);g2.arc(X[i],Y[i],R[i],0,6.2832)}g2.fill()}
+ if(hov>=0){g2.beginPath();g2.arc(X[hov],Y[hov],8,0,6.2832);g2.fillStyle='#fff';g2.fill();g2.beginPath();g2.arc(X[hov],Y[hov],5.5,0,6.2832);g2.fillStyle=COL[C[hov]];g2.fill()}}
+$('app').addEventListener('pointermove',e=>{if(raf||!S)return;const a=$('app').getBoundingClientRect(),x=e.clientX-a.left,y=e.clientY-a.top;let b=-1,d=100;if(PEOPLE.includes(scene)&&x>S.x-9)for(let i=0;i<N;i++){const q=(X[i]-x)**2+(Y[i]-y)**2;if(q<d){d=q;b=i}}
+ if(b==hov)return;hov=b;draw();const t=$('tip');t.hidden=b<0;if(b<0)return;const p=people[b];t.innerHTML=`<b>${p.orders?`Ordered ${p.orders==1?'once':p.orders==2?'twice':p.orders+' times'}`:'Never ordered'}, ${p.city}</b>${p.open?`Last opened ${p.open} day${p.open==1?'':'s'} ago`:'Opened today'}`;t.style.left=Math.max(110,Math.min(W-110,X[b]))+'px';t.style.top=Y[b]-14+'px'});
+$('app').addEventListener('pointerleave',()=>{if(hov>=0){hov=-1;$('tip').hidden=true;draw()}});
+/* ---------- words and changes ---------- */
+const buttons=a=>{$('acts').innerHTML='';a.forEach(([t,run,plain])=>{const b=document.createElement('button');b.textContent=t;b.className=plain?'plain':'';b.onclick=()=>run(b);$('acts').append(b)})};
+/* the letter sits under the canvas, so the envelope's dots cover its lower edge */
+function place(){const l=$('letter'),d=mk.draft;l.hidden=!(box&&d);if(l.hidden)return;const w=Math.min(box[2]*.8,420),room=box[1]-S.y+70;l.style.width=w+'px';l.style.left=box[0]+(box[2]-w)/2+'px';l.style.transform='';const k=Math.min(1,room/l.offsetHeight);l.style.transform=`scale(${k})`;l.style.top=box[1]+70-l.offsetHeight*k+'px'}
+function letter(){const d=mk.draft,l=$('letter');l.innerHTML=`<svg viewBox="0 0 560 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${cloth}</svg><div><small></small><h2></h2></div>`;const v=l.lastChild;v.children[0].textContent=d.preheader;v.children[1].textContent=d.heading;d.body.forEach(t=>{const p=document.createElement('p');p.textContent=t;v.append(p)});const b=document.createElement('b');b.textContent=d.cta;v.append(b);l.style.animation='none';l.offsetWidth;l.style.animation=''}
+const slot=()=>{let b=[-1,0,9];days.forEach((x,d)=>{if(!sched.some(s=>s.day==d))for(let h=7;h<22;h++)if(x.v[h]>b[0])b=[x.v[h],d,h]});return b.slice(1)};
+function fields(){const o=[['','Everyone, '+n(N)],...saved.map(s=>[JSON.stringify(s.rule),`${s.name}, ${n(s.size)}`])],k=mk.rule?JSON.stringify(mk.rule):'';if(k&&!o.some(x=>x[0]==k))o.push([k,`${words(mk.rule).join(', ')}, ${n(size(mk.rule))}`]);$('to').innerHTML=o.map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('');$('to').value=k;$('brief').value=mk.brief;[...$('tones').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.textContent==mk.tone));$('subw').hidden=!mk.draft;if(mk.draft){$('subj').value=mk.draft.subject;hint()}}
+const hint=()=>{const bad=lint($('subj').value).filter(x=>!x[0]);$('lint').innerHTML=(bad.length?bad.map(x=>x[1]).join('. ')+'.':`${$('subj').value.length} characters, and nothing that looks like spam.`)+' '+mk.by};
+$('to').onchange=()=>{mk.rule=$('to').value?JSON.parse($('to').value):null;show('write')};$('brief').oninput=()=>mk.brief=$('brief').value;$('subj').oninput=()=>{mk.draft.subject=$('subj').value;hint()};$('tones').onclick=e=>{if(e.target.tagName=='BUTTON'){mk.tone=e.target.textContent;fields()}};
+function writeTo(r,brief){mk.rule=r;if(brief)mk.brief=brief;mk.draft=null;show('write');return write()}
+async function write(){const b=mk.brief.trim(),t=mk.tone;if(b.length<3){$('brief').focus();return}buttons([['Writing…',()=>{}]]);$('acts').firstChild.disabled=true;let d,by='';
+ if(api)try{d=await call('/drafts','POST',{brief:b,tone:t});by=d.engine=='claude'?'Written by Claude.':''}catch{}
+ else{await Promise.race([ready,new Promise(r=>setTimeout(r,1500))]);if(ai)try{const r=await ai.json(draftPrompt(b,t),{cache:false});if(isDraft(r)){d={...r,body:r.body.slice(0,3).map(String)};by='Written by Claude.'}}catch(e){if(e?.code=='not_granted')ai=null}}
+ mk.draft=d||built(b,t);mk.by=by||'Built-in template, no language model used.';letter();if(scene=='write')show('write')}
+function book(){const[d,h]=slot(),c={id:Date.now(),name:mk.draft.heading.slice(0,60).replace(/^(.{1,34})\b.*$/,'$1').trim(),size:mk.rule?size(mk.rule):N,rate:.28,day:d,hour:h};if(!c.size||sched.some(s=>s.day==d))return;sched.push(c);const saving=push('/scheduled','POST',{name:c.name,size:c.size,day:d,hour:h})?.then?.(x=>{if(x)c.id=x.id});mk.draft=null;show('hours',true);$('asked').hidden=true;$('h').className='';$('h').innerHTML=`Booked for <em>${at(d,h)}.</em>`;$('sub').textContent=`${c.name} goes to ${n(c.size)} people, at the busiest hour on a free day. This is a sample, so nothing will be sent.`;
+ buttons([['Undo the booking',async()=>{await saving;sched=sched.filter(x=>x!==c);push('/scheduled/'+c.id,'DELETE');show('hours')},1]]);if(W<=860)arrange()}
+$('test').onclick=()=>{if(!busy)show('tested')};
+function press(){[...$('nav').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==scene))}
+function show(id,keepWords){scene=id;if(id!='group')rule=null;press();const w=id=='write';$('writer').hidden=!w;$('app').classList.toggle('writing',w);if(w)fields();const s=SCENES[id],[h,sub]=s.say();cv.setAttribute('aria-label',`${N} dots. ${(h+' '+sub).replace(/<[^>]*>/g,'')}`);
+ if(!keepWords){$('asked').hidden=true;$('h').className='';$('h').innerHTML=h;$('sub').textContent=sub;buttons(s.acts?.()||[])}arrange()}
+function group(r,k){rule=r;show('group',k)}
+function shift(c,d,h,b){const o=[c.day,c.hour],put=(x,y)=>{if(!(b&&b.dataset.saved))push('/scheduled/'+c.id,'PATCH',{day:x,hour:y});const old=[...document.querySelectorAll('.env')].map(e=>[e.dataset.id,e.style.left,e.style.top]);c.day=x;c.hour=y;if(!b)show('hours');else if(scene=='hours')show('hours',true);old.forEach(([id,l,t])=>{const e=document.querySelector(`.env[data-id="${id}"]`);if(!e)return;const l1=e.style.left,t1=e.style.top;e.style.animation='none';e.style.left=l;e.style.top=t;e.offsetWidth;e.style.left=l1;e.style.top=t1})};put(d,h);
+ if(b){b.textContent=`Moved to ${at(d,h)}`;b.disabled=true}else {buttons([...SCENES.hours.acts(),[`Undo: put ${c.name} back to ${at(...o)}`,()=>put(...o),1]]);if(W<=860)arrange()}}
+function keep(r,b,name){const s={id:Date.now(),name:name||words(r).join(', '),rule:r,size:size(r)};saved.push(s);if(!b?.dataset.saved)push('/segments','POST',{name:s.name,rule:snake(r)});if(b){b.textContent=`Saved ${n(s.size)} people`;b.disabled=true}}
+SCENES.group.acts=()=>{const r=rule;return size(r)?[['Write to them',()=>writeTo(r)],['Save this group',b=>keep(r,b),1]]:[]};
+$('nav').innerHTML=Object.entries(SCENES).filter(x=>x[1].name).map(([k,s])=>`<button data-s="${k}">${s.name}</button>`).join('');$('nav').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)show(b.dataset.s)};
+/* ---------- asking ---------- */
+let ai=null,hist=[],busy=false;const ready=(async()=>{try{ai=await window.claude?.use?.('sample')||null}catch{}})();
+const guess=q=>{const s=q.toLowerCase();return/time|when|hour|schedul|book|move/.test(s)?'hours':/\bapi\b|smtp|volume|emails? (did|have) (we|i) sen|how many emails/.test(s)?'sent':/harmattan|campaign|badly|sales|result|opened|click|month|gift/.test(s)?'campaigns':/where|city|cities|live|place/.test(s)?'places':/order|bought|buy/.test(s)?'orders':null};
+/* a proposal from the server is approved there first, then drawn here */
+const ok=(a,run)=>async b=>{if(a.pid){try{await call(`/proposals/${a.pid}/approve`,'POST')}catch{b.textContent='Couldn’t save that';return}b.dataset.saved=1}run(b)};
+async function ask(q){q=q.trim();if(busy||!q)return;busy=true;$('go').disabled=true;$('q').value='';$('asked').textContent=q;$('asked').hidden=false;$('h').className='ans';$('h').textContent='Reading your account…';$('sub').textContent='';buttons([]);
+ let res,live=false,extra='',view=null,v;
+ if(api)try{const x=await call('/ask','POST',{question:q,history:hist.slice(-6)});live=x.engine=='claude';v={t:x.check.figures,miss:x.check.missing};view=guess(q);res={...x,acts:x.proposals.map(p=>({type:p.kind,pid:p.id,id:p.campaign_id,day:p.day,hour:p.hour,brief:p.brief,name:p.name,rule:p.rule&&camel(p.rule)}))}}catch{$('h').textContent='The server could not answer that. Try again in a moment.';buttons([['Back to everyone',()=>show('everyone'),1]]);busy=false;$('go').disabled=false;return}
+ else await Promise.race([ready,new Promise(r=>setTimeout(r,1500))]);
+ if(ai&&!res)try{const acts=[],src=[],T=tools(acts,src).concat({name:'arrange_dots',description:'Rearrange the picture beside your answer so that it shows what you are talking about. Call it once for every answer, unless you used find_segment, propose_move or propose_draft, which do it themselves.',inputSchema:{type:'object',properties:{view:{type:'string',enum:['everyone','places','orders','campaigns','hours','sent']}},required:['view']},execute:i=>{if(!Object.hasOwn(SCENES,i.view)||i.view=='group')throw Error('No such view');view=i.view;return'done'}});
+  const r=await ai([...hist.slice(-6),{role:'user',content:`You are the assistant in an email marketing dashboard. Beside your answer is a picture made of ${N} dots, one per contact, which you control with tools. Answer in at most 55 plain words, no markdown. Use only figures from ACCOUNT or tool results; never invent one, and say so if the data can't answer. You can only propose changes, never claim they are done. Use propose_draft when the user wants an email; it opens the writer.\nACCOUNT: ${JSON.stringify(facts())}\nCONTACTS BY CITY: ${JSON.stringify(Object.fromEntries(cities.map(c=>[c,people.filter(p=>p.city==c).length])))}\nQUESTION: ${q}`}],{tools:T.map(x=>({...x,execute:async i=>{const o=await x.execute(i);extra+=' '+JSON.stringify(o);return o}})),cache:false,onText:({text})=>{$('h').textContent=text}});res={text:r.text,acts,sources:src};live=true}catch(e){if(e?.code=='not_granted')ai=null}
+ if(!res){res=local(q);view=guess(q);if(/^The guides and your account/.test(res.text)&&view){const s=SCENES[view].say();res={text:s[0].replace(/<[^>]*>/g,'')+' '+s[1],acts:[]}}extra=' '+res.acts.filter(x=>x.rule).map(x=>size(x.rule))+' '+cities.map(c=>people.filter(p=>p.city==c).length).join(' ')+res.acts.map(a=>JSON.stringify(a))+[0,1,2,3].map(k=>people.filter(p=>p.orders==k).length).join(' ')+' '+people.filter(p=>p.orders>1).length+' '+n(SENT.reduce((a,x)=>a+x[1],0))+' '+n(SENT.reduce((a,x)=>a+x[1],0)/N)}
+ $('h').textContent=res.text;hist.push({role:'user',content:q},{role:'assistant',content:res.text||'-'});
+ const dr=res.acts.find(a=>a.type=='draft');if(dr){busy=false;$('go').disabled=false;const g=res.acts.find(a=>a.type=='segment')?.rule||parse(q);return writeTo(words(g).length&&size(g)?g:null,String(dr.brief))}
+ const seg=res.acts.find(a=>a.type=='segment'&&words(a.rule).length),mv=res.acts.find(a=>a.type=='move');
+ buttons([...res.acts.filter(a=>a.type=='move').flatMap(a=>{const c=sched.find(x=>x.id==a.id);return c&&days[a.day]&&a.hour>=0&&a.hour<24?[[`Move ${c.name} to ${at(a.day,a.hour)}`,ok(a,b=>shift(c,a.day,a.hour,b))]]:[]}),...res.acts.filter(a=>a.type=='segment'&&words(a.rule).length).map(a=>[seg&&!mv?`Save these ${n(size(a.rule))} people`:`Save ${n(size(a.rule))} people: ${words(a.rule).join(', ')}`,ok(a,b=>keep(a.rule,b,a.name))]),...(seg&&!mv?[['Write to them',()=>writeTo(seg.rule),1]]:[]),['Back to everyone',()=>show('everyone'),1]]);
+ v=v||verify(res.text,q+extra+(res.sources||[]).map(x=>x.text).join(' '));$('sub').textContent=[res.sources?.length?`From the guide${res.sources.length>1?'s':''}: ${res.sources.map(x=>x.heading).join(', ')}.`:'',v.miss.length?`Check before using: ${v.miss.join(', ')} not found in your data.`:v.t?'Figures match your data.':'',live?'Answered by Claude.':'Built-in answer, no language model used.'].filter(Boolean).join(' ');
+ if(seg&&!mv)group(seg.rule,true);else show(mv&&(!view||view=='hours')?'hours':view||'everyone',true);
+ busy=false;$('go').disabled=false}
+$('f').onsubmit=e=>{e.preventDefault();ask($('q').value)};
+show('everyone');if(api)call('/scheduled').then(x=>{sched=x.map(c=>({id:c.id,name:c.name,size:c.size,rate:c.rate,day:c.day,hour:c.hour}));if(scene=='hours')show('hours')}).catch(()=>{});let lw='';new ResizeObserver(()=>{const s=$('stage').getBoundingClientRect(),k=[innerWidth,s.width,s.height,s.top].map(Math.round).join();if(k==lw)return;const f=!lw;lw=k;if(!f)arrange(!raf&&t0&&performance.now()-t0>1600)}).observe($('stage'));
+document.fonts?.ready.then(()=>arrange());
+}</script></body></html>

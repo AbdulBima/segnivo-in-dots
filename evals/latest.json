@@ -1,0 +1,67 @@
+{
+ "engine": "rules",
+ "scores": [
+  {
+   "name": "Right guide in the top three",
+   "right": 21,
+   "total": 21
+  },
+  {
+   "name": "Right guide ranked first",
+   "right": 19,
+   "total": 21
+  },
+  {
+   "name": "Reworded question finds its guide",
+   "right": 8,
+   "total": 9
+  },
+  {
+   "name": "Says so when the guides don’t cover it",
+   "right": 8,
+   "total": 8
+  },
+  {
+   "name": "Right action for the question",
+   "right": 20,
+   "total": 20
+  },
+  {
+   "name": "Every figure found in the data",
+   "right": 20,
+   "total": 20
+  },
+  {
+   "name": "Nothing changed without approval",
+   "right": 20,
+   "total": 20
+  },
+  {
+   "name": "Failure cause named correctly",
+   "right": 65,
+   "total": 66
+  }
+ ],
+ "misses": [
+  {
+   "check": "Right guide ranked first",
+   "case": "Do I need an unsubscribe header?",
+   "got": "['unsubscribe-2', 'unsubscribe-1', 'complaints-2']"
+  },
+  {
+   "check": "Right guide ranked first",
+   "case": "How do I warm up a new domain?",
+   "got": "['warmup-2', 'warmup-1', 'list-care-2']"
+  },
+  {
+   "check": "Reworded question finds its guide",
+   "case": "customers say our mail goes to junk",
+   "got": "['authentication-4', 'authentication-2', 'complaints-2']"
+  },
+  {
+   "check": "Failure cause named correctly",
+   "case": "554 5.7.1 rejected because of sender domain reputation",
+   "got": "Failed sign-in check"
+  }
+ ]
+}
