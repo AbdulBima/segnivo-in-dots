@@ -3,6 +3,8 @@
 An email dashboard where every contact is a dot. Ask a question and the dots rearrange to show the answer.
 The assistant names its sources and asks before it changes anything.
 
+**[Open the demo](https://dots.abdulbima.com)**, which uses the built-in answers, or the [version with live Claude](https://claude.ai/artifact/KTEjH14EVQUoMpNCM3vMfM).
+
 ![12,480 contacts drawn as dots, with this week's readers in the middle](docs/everyone.png)
 
 | Best hour to send | An envelope made of the people it goes to |
