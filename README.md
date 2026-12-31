@@ -9,7 +9,7 @@ The assistant names its sources and asks before it changes anything.
 |---|---|
 | ![Opening hours drawn as a clock of dots](docs/hours.png) | ![An email draft rising from an envelope of 462 dots](docs/write.png) |
 
-This is an unofficial concept for a job application. The shop, contacts and figures are made up, and it sends no email.
+This is an unofficial concept, not made by or for Segnivo. The shop, contacts and figures are made up, and it sends no email.
 
 ## Run it
 
